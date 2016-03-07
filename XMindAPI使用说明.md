@@ -32,7 +32,7 @@ org.xmind.core包提供了XMind几乎所有的核心接口（创建、操作、�
 
 ## 获取一个脑图
 
-通过IWorkbookBuilder中的方法可以新建或者打开已有的脑图（workbooks），
+通过 IWorkbookBuilder 中的方法可以新建或者打开已有的脑图（workbooks），
 逻辑如下：
 ```
 //新建一个脑图
@@ -46,7 +46,7 @@ IWorkbook oldWorkbook = builder.loadFromPath(oldWworkbookPath);
 ```
 
 ## 保存脑图
-IWorkbookBuilder提供了多种方式以方便做文件保存
+ IWorkbookBuilder 提供了多种方式以方便做文件保存
 ```
 String getFile();  // 返回当前文件的文件名 
 void setFile(String file);  //设置当前文件的文件名
@@ -55,4 +55,34 @@ void save();    //保存工作簿到当前文件中
 void save(String file);  //保存工作簿到指定文件中
 void save(OutputStream output);  //保存工作簿到指定输出流中
 void save(IOutputTarget target);  //保存工作簿到指定输出节点中
+```
+除工作簿之外，开发人员有时需要做临时存储(如果有附件时，临时存储是非常关键的，如果没有保存，这附件清单不可见)。在创建附件后，最好养成使用 saveTemp() 方法保存下临时文件
+```
+    void saveTemp();
+
+    void setTempStorage(IStorage storage);
+    IStorage getTempStorage();
+    void setTempLocation(String tempLocation);
+    String getTempLocation();
+```
+
+# 主题操作
+
+## 创建和链接主题
+
+当你打开 IWorkbook 后，就可以添加主题了。每个 IWorkbook 都有默认工作簿，每个工作簿都有根主题（Root Topic），从根主题开始添加新的主题。
+```
+ISheet defSheet = workbook.getPrimarySheet();
+ITopic rootTopic = defSheet.getRootTopic();
+rootTopic.setTitleText(“Root Topic”);
+```
+创建新的主题
+```
+ITopic topic1 = workbook.createTopic();
+ITopic topic2 = workbook.createTopic();
+ITopic topic3 = workbook.createTopic();
+```
+主题如果想要正常被使用，则需要通过成为另外一个主题的子主题方式加入到图中。子主题继承父主题的结构信息。另外，XMind会自动调整图的形状。删除一条支线时，并不会调整图形（除非这个被其它主题给重复使用）。删除子主题不会继承父主题的任何信息。在添加子主题时，可以通过标志位来控制是否链接：
+```
+rootTopic.add(topic1, ITopic.ATTACHED);
 ```

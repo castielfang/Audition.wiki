@@ -116,3 +116,18 @@ topic3.setFolded(true); // 折叠子主题
 
 topic2.setFolded(false); // 按照默认方式展开子主题
 ```
+
+### 超链接
+添加超链会自动加入一个超链的图标，链接到超链地址。超链接支持三种类型：
+1. URL地址：URL是最简单的超链
+```
+topic2.setHyperlink(“http://code.google.com/p/xmind3/w/list”);  // URL
+```
+2. 主题：只有当前所在图的主题能被超链链接到。超链格式为：xmind:#topicId - topicId指代主题的id信息（注意：id不是固定的，每次加载时会重新生成）
+```
+topic1.seHyperlink("xmind:#" + topic2.getId()); // topic
+```
+3. 附件：附件是最复杂的超链。附件必须存储在XMind的文档中，才能够有效，
+```
+topic3.setHyperlink("xap:attachments/filename"); // attachment
+```

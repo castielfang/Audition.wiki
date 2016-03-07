@@ -137,17 +137,18 @@ XMind提供了多种结构体来画图。ITopic 上的 setStructureClass(String 
 ```
 topic2.setStructureClass("org.xmind.ui.fishbone.leftHeaded");
 ```
-以下是几种结构体的名称
- | 结构体类型  | 结构体名称 |
- |:-------------------|:| 
- | 思维导图(默认) | "" - empty string | 
- | 鱼骨图（向左） | org.xmind.ui.fishbone.leftHeaded | 
- | 鱼骨图（向右） | org.xmind.ui.fishbone.rightHeaded | 
- | 逻辑图（向左） | org.xmind.ui.logic.left | 
- | 逻辑图（向右） | org.xmind.ui.logic.right | 
- | 组织结构图（向下） | org.xmind.ui.org-chart.down | 
- | 组织结构图（向上） | org.xmind.ui.org-chart.up | 
- | 电子表格 | org.xmind.ui.spreadsheet | 
- | 树状（左） | org.xmind.ui.tree.left | 
- | 树状（右） | org.xmind.ui.tree.right | 
- | 平衡图 | org.xmind.ui.map.floating |
+以下是几种结构体的介绍:
+
+| 结构体类型  | 结构体名称 |
+| --------- | ---- | 
+| 思维导图(默认) | "" - 空字符串 | 
+| 鱼骨图（向左） | org.xmind.ui.fishbone.leftHeaded | 
+| 鱼骨图（向右） | org.xmind.ui.fishbone.rightHeaded | 
+| 逻辑图（向左） | org.xmind.ui.logic.left | 
+| 逻辑图（向右） | org.xmind.ui.logic.right | 
+| 组织结构图（向下） | org.xmind.ui.org-chart.down | 
+| 组织结构图（向上） | org.xmind.ui.org-chart.up | 
+| 电子表格 | org.xmind.ui.spreadsheet | 
+| 树状（左） | org.xmind.ui.tree.left | 
+| 树状（右） | org.xmind.ui.tree.right | 
+| 平衡图 | org.xmind.ui.map.floating |

@@ -32,3 +32,27 @@ org.xmind.core包提供了XMind几乎所有的核心接口（创建、操作、�
 
 ## 获取一个脑图
 
+通过IWorkbookBuilder中的方法可以新建或者打开已有的脑图（workbooks），
+逻辑如下：
+```
+//新建一个脑图
+String Workbook = “C:`*`path`*`to`*`newWorkbook.xmind“;
+//打开一个已有的脑图
+String oldWorkbook = “C:`*`path`*`to`*`oldWorkbook.xmind“;
+
+IWorkbookBuilder builder = Core.getWorkbookBuilder();
+IWorkbook Workbook = builder.createWorkbook(newWorkbookPath);
+IWorkbook oldWorkbook = builder.loadFromPath(oldWworkbookPath);
+```
+
+## 保存脑图
+IWorkbookBuilder提供了多种方式以方便做文件保存
+```
+String getFile();  // 返回当前文件的文件名 
+void setFile(String file);  //设置当前文件的文件名
+
+void save();    //保存工作簿到当前文件中
+void save(String file);  //保存工作簿到指定文件中
+void save(OutputStream output);  //保存工作簿到指定输出流中
+void save(IOutputTarget target);  //保存工作簿到指定输出节点中
+```

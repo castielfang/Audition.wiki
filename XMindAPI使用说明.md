@@ -86,3 +86,15 @@ ITopic topic3 = workbook.createTopic();
 ```
 rootTopic.add(topic1, ITopic.ATTACHED);
 ```
+主题的子主题信息，通过顺序来添加（也通过顺序展示）。同时，你可以通过 add() 方法在指定位置（从0开始）插入一个子主题。下面一行代码展示插入topic2来作为图的第一个节点
+```
+rootTopic.add(topic2, 0, ITopic.ATTACHED);
+```
+当你需要插入一个独立的子主题时，需要注意设置主题的位置。任何未设置位置的独立主题都将被放在图的中心位置，因此会在展示时互相覆盖。如果你有好几个未设置位置的独立主题那么在根主题下面可以找到一个列表。独立主题是有序的，但是这个顺序没什么意义。设置独立主题时，需要创建一个 Point 对象来指定X/Y 轴值（以根主题为轴心）
+```
+Point detPoint = new Point(500, -400);
+topic3.setPosition(detPoint);
+rootTopic.add(topic3, ITopic.DETACHED);
+```
+
+# 主题设定

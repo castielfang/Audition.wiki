@@ -152,3 +152,5 @@ topic2.setStructureClass("org.xmind.ui.fishbone.leftHeaded");
 | 树状（左） | org.xmind.ui.tree.left | 
 | 树状（右） | org.xmind.ui.tree.right | 
 | 平衡图 | org.xmind.ui.map.floating |
+
+### 标签（Labels）

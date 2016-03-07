@@ -154,3 +154,12 @@ topic2.setStructureClass("org.xmind.ui.fishbone.leftHeaded");
 | 平衡图 | org.xmind.ui.map.floating |
 
 ### 标签（Labels）
+标签会出现主题的下方，用于提供一些扩展信息。一个主题可以拥有多个标签，每个标签用分隔符隔离。可以在 setLabels() 方法中传入 Collection<String> 方式批量设置标签
+```
+Collection<String> labels = new ArrayList<String>();
+labels.add("label1");
+labels.add("label2");
+topic2.setLabels(labels);
+```
+
+### 备注（Notes）

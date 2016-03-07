@@ -101,4 +101,18 @@ rootTopic.add(topic3, ITopic.DETACHED);
 主题提供了一系列基本操作来获取指定信息，大部分操作都比较简洁
 
 ### 文本标题(Title Text)
-文本标题是主题的一个关键属性，如果没有文本标题，则在图中显示为一个空框。设置文本标题的同时，你还可以设置宽度（用于文本较短，但是需要较长宽度场景）。
+文本标题是主题的一个关键属性，如果没有文本标题，则在图中显示为一个空框。设置文本标题的同时，你还可以设置主题的宽度。这种情况下，如果文本较短，XMind会将文本显示在下一行。同时可以使用样式来设置文本的对齐方式
+```
+topic1.setTitleText(“first subtopic”);
+topic1.setTitleWidth(8);
+
+topic2.setTitleText(“second subtopic”);
+topic3.setTitleText(“third (detached) topic”);
+```
+### 折叠主题（Folding Topics）
+当图过大时，经常需要将部分主题在不用时折叠起来。XMind提供了一种方式来折叠（或展开）一个主题的所有子主题。当主题被折叠时，所有子主题只会以 + 图标展示在主题后面。点击这个图标，会展开所有子主题。以下是设置折叠（展开）的API 
+```
+topic3.setFolded(true); // 折叠子主题
+
+topic2.setFolded(false); // 按照默认方式展开子主题
+```

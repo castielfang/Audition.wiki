@@ -197,8 +197,33 @@ num.setPrependsParentNumbers(true);
 | 英文小写字母（a，b，c，...） | org.xmind.numbering.lowercase |
 | 英文大写字母（A，B，C，...） | org.xmind.numbering.uppercase | 
 
-### 样式设置
+## 样式设置(Setting the style)
+
+## 附件（Attachments）
+### 文件（Files）
+### 图片（Images）
 
 
+## 批注（Markers）
 
+## 更改主题链接（Moving Topics）
 
+## 边界（Boundaries）
+
+## 概要（Summaries）
+
+## 扩展主题（Extending Topics）
+
+## 其它主题方法（Miscellaneous topic methods）
+
+### 获取子主题（Getting children）
+脑图是一个从根节点开始的树状图。我们经常需要获取遍历这棵树或者获取其中一个主题
+```
+boolean hasChildren = topic1.hasChildren(ITopic.ATTACHED); // 或者 ITopic.DETACHED、ITopic.SUMMARY
+
+List<ITopic> allChildren = root.getAllChildren();//获取所有子节点信息
+List<ITopic> attachedChildren = topic2.getChildren(ITopic.ATTACHED); //只能为 ITopic.ATTACHED、ITopic.DETACHED、ITopic.SUMMARY 三种中的一种
+```
+### 查找主题（searching for topics）
+
+# 

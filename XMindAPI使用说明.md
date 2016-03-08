@@ -176,5 +176,29 @@ notes.setContent(INotes.PLAIN, plainContent);
 ```
 
 ### 编号（Numbering）
+编号使得XMind提供大纲或者自动对节点编号的功能。XMind提供了4个参数来设置编号
+- format - 描述编号类型的字符串
+- prefix - 编号前的文本
+- suffix - 编号后的文本
+- prepends - 是否添加父主题编号作为前置编号（INumbering 对象从主题中获取，如果没有则自动创建一个）
+```
+INumbering num = topic1.getNumbering();
+num.setFormat("org.xmind.numbering.arabic");
+num.setPrefix("Num: ");
+num.setSuffix("x");
+num.setPrependsParentNumbers(true);
+```
+
+| 编号格式 | 编号类型 |
+| ------- | --------|
+| 无 | org.xmind.numbering.none |
+| 阿拉伯数字（1，2，3， ...） | org.xmind.numbering.arabic |
+| 罗马数字（I, II, III, ...） | org.xmind.numbering.roman |
+| 英文小写字母（a，b，c，...） | org.xmind.numbering.lowercase |
+| 英文大写字母（A，B，C，...） | org.xmind.numbering.uppercase | 
+
+### 样式设置
+
+
 
 

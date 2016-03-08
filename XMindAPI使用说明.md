@@ -163,3 +163,18 @@ topic2.setLabels(labels);
 ```
 
 ### 备注（Notes）
+备注以图表的形式显示在主题文案的旁边，点击图表会弹出图层展示备注内容。因此设置一个备注比设置标签要困难些。
+
+创建备注时，需要先创建一个 INotesContent （包含 IPlainNotesContent 和 IHtmlNotesContent 两种类型）对象。下面以如何设置一个简单文本的备注为例（设置Html会稍显复杂，但是类似）。内容对象一旦创建就已经设置完毕。
+
+INotes 对象从主题中获取，如果主题上有备注则直接返回，没有时会自动创建一个备注并链接到主题。
+```
+IPlainNotesContent plainContent = (IPlainNotesContent) workbook.createNotesContent(INotes.PLAIN);
+plainContent.setTextContent("This is the note");
+INotes notes = topic1.getNotes();
+notes.setContent(INotes.PLAIN, plainContent);
+```
+
+### 编号（Numbering）
+
+
